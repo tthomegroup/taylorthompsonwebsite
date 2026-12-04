@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Our Listings | Taylor Thompson Home Group</title>
+<meta name="description" content="Homes currently listed by Taylor Thompson Home Group, Keller Williams Realty, across Stanislaus, San Joaquin, and Merced Counties.">
+<meta property="og:title" content="Our Listings | Taylor Thompson Home Group">
+<meta property="og:description" content="Homes currently listed by Taylor Thompson Home Group across the Central Valley.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="icon" href="/assets/images/favicon.png" type="image/png">
+<link rel="stylesheet" href="/assets/css/nav-footer.css">
+<style>
+:root{--lp-taupe:#a68068;--lp-light:#c2a894;--lp-pale:#ddcebe;--lp-ink:#262524;--lp-cream:#f7f3ef;--lp-line:#e8ded4;
+  --lp-serif:'Cormorant Garamond',Georgia,serif;--lp-sans:'Jost',Arial,sans-serif}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0}
+.ol *{box-sizing:border-box}
+.ol{font-family:var(--lp-sans);color:var(--lp-ink);background:#fff}
+.ol-hero{background:var(--lp-cream);border-bottom:1px solid var(--lp-line);padding:64px 24px 52px;text-align:center}
+.ol-hero .ol-eyebrow,.ol-eyebrow{max-width:none;font-size:12px;letter-spacing:.28em;text-transform:uppercase;color:var(--lp-taupe);font-weight:600;margin:0 0 10px}
+.ol-hero h1{font-family:var(--lp-serif);font-weight:400;font-size:clamp(38px,5vw,58px);line-height:1.05;margin:0 0 14px}
+.ol-hero p{max-width:620px;margin:0 auto;color:#5d5650;font-size:17px;font-weight:300;line-height:1.6}
+.ol-wrap{max-width:1240px;margin:0 auto;padding:56px 24px 80px}
+.ol-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:32px}
+.ol-card{display:block;text-decoration:none;color:inherit;background:#fff;border:1px solid var(--lp-line);transition:box-shadow .2s,transform .2s}
+.ol-card:hover{box-shadow:0 10px 30px rgba(0,0,0,.08);transform:translateY(-2px)}
+.ol-img{position:relative;aspect-ratio:3/2;background:var(--lp-pale);overflow:hidden}
+.ol-img img{width:100%;height:100%;object-fit:cover;display:block}
+.ol-badge{position:absolute;top:14px;left:14px;background:#fff;font-size:11px;letter-spacing:.18em;text-transform:uppercase;font-weight:600;padding:6px 12px;display:flex;align-items:center;gap:8px}
+.ol-badge i{width:8px;height:8px;border-radius:50%;background:#5f8f5a}
+.ol-badge.pending i{background:#c9962b}
+.ol-body{padding:22px 24px 24px}
+.ol-price{font-family:var(--lp-serif);font-size:32px;font-weight:500;line-height:1}
+.ol-was{font-size:.6em;color:#8b827b;text-decoration:line-through;text-decoration-color:var(--lp-taupe);margin-left:10px}
+.ol-addr{font-family:var(--lp-serif);font-size:24px;margin:10px 0 2px}
+.ol-city{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#6d6560}
+.ol-stats{display:flex;gap:18px;margin-top:16px;padding-top:16px;border-top:1px solid var(--lp-line);font-size:14px;color:#5d5650}
+.ol-stats b{color:var(--lp-ink);font-weight:600}
+.ol-more{display:inline-block;margin-top:18px;font-size:12px;letter-spacing:.18em;text-transform:uppercase;font-weight:600;color:var(--lp-taupe)}
+.ol-empty{text-align:center;padding:40px 0;color:#5d5650}
+.ol-cta{text-align:center;margin-top:56px}
+.ol-btn{display:inline-block;background:var(--lp-pale);color:var(--lp-ink);text-decoration:none;font-weight:600;font-size:13px;letter-spacing:.16em;text-transform:uppercase;padding:16px 28px}
+.ol-btn:hover{background:var(--lp-light)}
+@media (max-width:420px){.ol-grid{grid-template-columns:1fr}.ol-stats{gap:12px;font-size:13px}}
+</style>
+</head>
+<body>
+<div data-include="/includes/header.html"></div>
+
+<main class="ol">
+  <section class="ol-hero">
+    <p class="ol-eyebrow">Taylor Thompson Home Group</p>
+    <h1>Our Listings</h1>
+    <p>Homes we're proud to represent across the Central Valley. Tap any home for photos, video, details and to schedule a private tour.</p>
+  </section>
+  <section class="ol-wrap">
+    <div class="ol-grid" id="grid"></div>
+    <div class="ol-cta"><a class="ol-btn" href="/listings">Search All Homes for Sale</a></div>
+  </section>
+</main>
+
+<div data-include="/includes/footer.html"></div>
+
+<script>
+/* ======================================================
+   OUR LISTINGS - add each new listing's folder name here.
+   Price and status come from each listing's listing.js,
+   so this page updates itself. Sold homes are hidden.
+   ====================================================== */
+const LISTINGS = [
+  "1500-aptos-dr"
+];
+
+const money = n => "$" + Number(n).toLocaleString("en-US");
+const grid = document.getElementById("grid");
+function loadListing(f){
+  return new Promise(res => {
+    const s=document.createElement("script"); s.src=`/listings/${f}/listing.js?v=${Date.now()}`;
+    s.onload=()=>{ const d=window.LISTING; window.LISTING=undefined; res(d ? Object.assign({}, d, {folder:f}) : null); };
+    s.onerror=()=>res(null); document.head.appendChild(s);
+  });
+}
+(async () => { const all=[]; for (const f of LISTINGS) all.push(await loadListing(f)); return all; })()
+  .then(all => {
+    const show = all.filter(d => d && String(d.status).toLowerCase() !== "sold");
+    if (!show.length){ grid.outerHTML = '<p class="ol-empty">New listings are coming soon. In the meantime, search all homes for sale below.</p>'; return; }
+    grid.innerHTML = show.map(d => {
+      const st = String(d.status).toLowerCase();
+      return `<a class="ol-card" href="/listings/${d.folder}/">
+        <div class="ol-img"><img src="/listings/${d.folder}/${d.cover}" alt="${d.address}" loading="lazy">
+          <span class="ol-badge ${st}"><i></i>${d.status}</span></div>
+        <div class="ol-body">
+          <div class="ol-price">${money(d.price)}${d.previousPrice ? `<span class="ol-was">${money(d.previousPrice)}</span>` : ""}</div>
+          <div class="ol-addr">${d.address}</div>
+          <div class="ol-city">${d.city}</div>
+          <div class="ol-stats"><span><b>${d.beds}</b> Beds</span><span><b>${d.baths}</b> Baths</span><span><b>${Number(d.sqft).toLocaleString("en-US")}</b> Sq Ft</span></div>
+          <span class="ol-more">View Home &rarr;</span>
+        </div></a>`;
+    }).join("");
+  });
+</script>
+<script src="/assets/js/includes.js" defer></script>
+</body>
+</html>

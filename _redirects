@@ -22,6 +22,8 @@
 /sell /sell/index.html 200
 /cash-offer /cash-offer/index.html 200
 /listings /listings/index.html 200
+/our-listings /our-listings/index.html 200
+/aptos /listings/1500-aptos-dr/ 302
 /blog/:slug.html /blog/:slug/ 301
 /blogs/:slug /blog/:slug/ 301
 /post/:slug /blog/:slug/ 301
