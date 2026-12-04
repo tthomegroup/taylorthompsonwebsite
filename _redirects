@@ -24,6 +24,9 @@
 /listings /listings/index.html 200
 /our-listings /our-listings/index.html 200
 /aptos /listings/1500-aptos-dr/ 302
+/shalako /listings/379-shalako-dr/ 302
+/inca /listings/3359-inca-st/ 302
+/enclave /listings/4008-enclave-dr/ 302
 /blog/:slug.html /blog/:slug/ 301
 /blogs/:slug /blog/:slug/ 301
 /post/:slug /blog/:slug/ 301
