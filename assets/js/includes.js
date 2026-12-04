@@ -31,8 +31,6 @@
   function setupMobileNav() {
     var toggle = document.querySelector(".site-nav-toggle");
     var menu = document.getElementById("site-nav-menu");
-    var more = document.querySelector(".site-nav-more");
-    var moreButton = document.querySelector(".site-nav-more__button");
 
     if (toggle && menu) {
       toggle.addEventListener("click", function () {
@@ -42,13 +40,15 @@
       });
     }
 
-    if (more && moreButton) {
+    document.querySelectorAll(".site-nav-more").forEach(function (more) {
+      var moreButton = more.querySelector(".site-nav-more__button");
+      if (!moreButton) return;
       moreButton.addEventListener("click", function () {
         var open = !more.classList.contains("is-open");
         more.classList.toggle("is-open", open);
         moreButton.setAttribute("aria-expanded", open ? "true" : "false");
       });
-    }
+    });
   }
 
   function setYear() {
