@@ -5,11 +5,6 @@
   "videos": [
     {
       "visible": true,
-      "videoUrl": "https://www.youtube.com/shorts/QQ0pL24HkzI",
-      "title": "This delivery came with a BOW on top! 🎀🏡 #ModestoRealEstate"
-    },
-    {
-      "visible": true,
       "videoUrl": "https://www.youtube.com/shorts/dS0nhAmpw34",
       "title": "Move in ready + RV access + solar?! ☀️🚐🏡 #OakdaleRealEstate"
     },
@@ -17,6 +12,11 @@
       "visible": true,
       "title": "Single story + a built-in pool?! 😍🏡 #TurlockRealEstate",
       "videoUrl": "https://youtube.com/shorts/ZFg3eKiAJZM"
+    },
+    {
+      "visible": true,
+      "videoUrl": "https://youtube.com/shorts/1b7SuEKwjek",
+      "title": "First time EVER on the market in Turlock 😍🏡 #TurlockRealEstate"
     }
   ]
 }
