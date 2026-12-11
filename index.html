@@ -226,6 +226,13 @@
     text-transform: uppercase; color: rgba(255,255,255,0.5);
     margin-top: 4px;
   }
+  .stat-link { display: block; text-decoration: none; }
+  .stat-link .stat-label { transition: color 0.2s; }
+  .stat-link:hover .stat-label { color: var(--tan-light); }
+  .stat-stars {
+    font-family: Arial, sans-serif; font-size: 14px; letter-spacing: 2px;
+    color: var(--tan-light); vertical-align: middle; margin-left: 6px;
+  }
 
   /* Carousel dots */
   .hero-dots {
@@ -844,7 +851,7 @@
 
   .hero-stats {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 14px;
     padding-top: 22px;
   }
@@ -1150,6 +1157,10 @@ src="https://www.facebook.com/tr?id=4531065853843983&ev=PageView&noscript=1"
         <div class="stat-num">Top 1%</div>
         <div class="stat-label">KW Agents Region-Wide</div>
       </div>
+      <a class="stat-link" href="/reviews" aria-label="Read our 136 five-star reviews">
+        <div class="stat-num">136<span class="stat-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span></div>
+        <div class="stat-label">Five-Star Reviews &middot; Read Them &rarr;</div>
+      </a>
       <div>
         <div class="stat-num">400+</div>
         <div class="stat-label">Central Valley Families Served</div>
