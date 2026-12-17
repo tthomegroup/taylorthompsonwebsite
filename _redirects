@@ -29,6 +29,7 @@
 /inca /listings/3359-inca-st/ 302
 /enclave /listings/4008-enclave-dr/ 302
 /mossoak /listings/2605-moss-oak-ct/ 302
+/grizzly /listings/6217-grizzly-way/ 302
 /blog/:slug.html /blog/:slug/ 301
 /blogs/:slug /blog/:slug/ 301
 /post/:slug /blog/:slug/ 301
