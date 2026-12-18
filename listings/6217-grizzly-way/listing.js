@@ -30,7 +30,7 @@ window.LISTING = {
     ["San Jose", "1 hr 44 min"],
     ["San Francisco", "1 hr 54 min"]
   ],
-  "youtubeId": "",
+  "youtubeId": "4ypnDq0nCKQ",
   "features": [
     "Built in 2022",
     "Single-story floor plan",
